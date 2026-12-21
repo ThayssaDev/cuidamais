@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuida+ | Saúde pública na palma da mão</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Tela de login -->
+    <div id="tela-login" class="tela-login d-none" role="dialog" aria-modal="true" aria-labelledby="titulo-login">
+        <div class="row g-0 min-vh-100">
+            <div class="col-lg-6 d-none d-lg-flex painel-marca text-white">
+                <div class="painel-conteudo">
+                    <p class="fs-3 fw-bold mb-5">Cuida<span class="text-amarelo">+</span></p>
+
+                    <h2 class="display-6 fw-bold mb-3">Sua saúde organizada, do seu jeito.</h2>
+                    <p class="fs-5 mb-5 opacity-90">
+                        Guarde seus medicamentos, vacinas e exames e acesse de qualquer aparelho.
+                    </p>
+
+                    <ul class="list-unstyled d-grid gap-3 mb-5">
+                        <li class="beneficio">
+                            <span class="beneficio-icone"><i class="bi bi-capsule" aria-hidden="true"></i></span>
+                            <span><strong class="d-block">Lembretes de medicamentos</strong>Aviso na hora certa de cada dose</span>
+                        </li>
+                        <li class="beneficio">
+                            <span class="beneficio-icone"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
+                            <span><strong class="d-block">Caderneta de vacinas</strong>Saiba o que está em dia e o que falta</span>
+                        </li>
+                        <li class="beneficio">
+                            <span class="beneficio-icone"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i></span>
+                            <span><strong class="d-block">Exames em um só lugar</strong>Datas, unidades e protocolos</span>
+                        </li>
+                    </ul>
+
+                    <p class="small mb-0 opacity-75"><i class="bi bi-lock-fill me-1" aria-hidden="true"></i> Gratuito e seguro. Seus dados são só seus.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6 d-flex align-items-center justify-content-center p-3 p-sm-4 lado-formulario">
+                <div class="caixa-login">
+                    <p class="fs-3 fw-bold mb-4 d-lg-none">Cuida<span class="text-verde">+</span></p>
+
+                    <h1 id="titulo-login" class="h2 fw-bold mb-1">Entrar na sua conta</h1>
+                    <p class="text-secondary mb-4">Que bom te ver por aqui 💚</p>
+
+                    <button type="button" id="btn-google" class="btn btn-google w-100">
+                        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+                            <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/>
+                            <path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/>
+                            <path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/>
+                            <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/>
+                        </svg>
+                        Entrar com Google
+                    </button>
+
+                    <div class="d-flex align-items-center gap-3 my-4 text-secondary small">
+                        <hr class="flex-grow-1 m-0">
+                        <span>ou use seu e-mail</span>
+                        <hr class="flex-grow-1 m-0">
+                    </div>
+
+                    <form id="form-login">
+                        <div id="campo-nome" class="mb-3 d-none">
+                            <label for="login-nome" class="form-label fw-semibold">Nome</label>
+                            <div class="input-group campo-login">
+                                <span class="input-group-text"><i class="bi bi-person" aria-hidden="true"></i></span>
+                                <input type="text" id="login-nome" class="form-control" placeholder="Como quer ser chamada?" autocomplete="name">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="login-email" class="form-label fw-semibold">E-mail</label>
+                            <div class="input-group campo-login">
+                                <span class="input-group-text"><i class="bi bi-envelope" aria-hidden="true"></i></span>
+                                <input type="email" id="login-email" class="form-control" placeholder="seuemail@exemplo.com"
+                                    autocomplete="email" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between align-items-baseline">
+                                <label for="login-senha" class="form-label fw-semibold">Senha</label>
+                                <button type="button" id="btn-esqueci" class="btn btn-link btn-sm p-0 text-verde">Esqueci minha senha</button>
+                            </div>
+                            <div class="input-group campo-login">
+                                <span class="input-group-text"><i class="bi bi-lock" aria-hidden="true"></i></span>
+                                <input type="password" id="login-senha" class="form-control" placeholder="Mínimo de 6 caracteres"
+                                    minlength="6" autocomplete="current-password" required>
+                                <button type="button" id="btn-ver-senha" class="input-group-text btn-ver-senha" aria-label="Mostrar senha">
+                                    <i class="bi bi-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="login-erro" class="alert alert-danger py-2 mt-3 mb-0 d-none" role="alert"></div>
+
+                        <button type="submit" id="btn-entrar" class="btn btn-verde btn-lg w-100 mt-4">Entrar</button>
+                    </form>
+
+                    <p class="text-center mt-4 mb-2">
+                        <span id="texto-alternar" class="text-secondary">Não tem conta?</span>
+                        <button type="button" id="btn-alternar" class="btn btn-link p-0 fw-bold text-verde">Criar conta grátis</button>
+                    </p>
+
+                    <button type="button" id="btn-convidado" class="btn btn-convidado w-100">
+                        Continuar sem conta <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu -->
+    <nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a href="#" class="navbar-brand fw-bold fs-4" data-aba="inicio">Cuida<span class="text-verde">+</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto gap-lg-1">
+                    <li class="nav-item"><button class="nav-link active" data-aba="inicio">Início</button></li>
+                    <li class="nav-item"><button class="nav-link" data-aba="dengue">Alerta Dengue</button></li>
+                    <li class="nav-item"><button class="nav-link" data-aba="medicamentos">Medicamentos</button></li>
+                    <li class="nav-item"><button class="nav-link" data-aba="vacinas">Vacinas</button></li>
+                    <li class="nav-item"><button class="nav-link" data-aba="exames">Exames</button></li>
+                </ul>
+
+                <div id="area-usuario" class="d-flex align-items-center gap-2 ms-lg-3 mt-3 mt-lg-0"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Página inicial -->
+        <section id="inicio" class="aba">
+
+            <!-- Boas-vindas -->
+            <div class="hero text-white py-5">
+                <div class="container py-lg-4">
+                    <span class="badge rounded-pill etiqueta mb-3">Saúde pública para todos</span>
+                    <h1 class="display-5 fw-bold mb-3">Cuidar da sua saúde ficou <span class="text-amarelo">mais simples</span></h1>
+                    <p class="lead mb-4 hero-texto">
+                        Saiba onde buscar atendimento, combata a dengue no seu bairro e organize
+                        seus medicamentos, vacinas e exames em um só lugar.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-light btn-lg fw-semibold text-verde-escuro" data-aba="exames">Marcar exame</button>
+                        <a href="tel:192" class="btn btn-danger btn-lg fw-semibold">Emergência: 192</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container py-5">
+
+                <!-- Onde ir: UBS, UPA, emergência ou farmácia -->
+                <h2 class="fw-bold mb-1">Onde ir?</h2>
+                <p class="text-secondary mb-4">Escolha o lugar certo e seja atendido mais rápido.</p>
+
+                <div id="carrosselOndeIr" class="carousel slide rounded-4 overflow-hidden" data-bs-ride="carousel"
+                    data-bs-interval="8000">
+
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#carrosselOndeIr" data-bs-slide-to="0" class="active"
+                            aria-current="true" aria-label="UBS"></button>
+                        <button type="button" data-bs-target="#carrosselOndeIr" data-bs-slide-to="1" aria-label="UPA"></button>
+                        <button type="button" data-bs-target="#carrosselOndeIr" data-bs-slide-to="2" aria-label="Emergência"></button>
+                        <button type="button" data-bs-target="#carrosselOndeIr" data-bs-slide-to="3" aria-label="Farmácia"></button>
+                    </div>
+
+                    <div class="carousel-inner">
+                        <div class="carousel-item active slide-ubs">
+                            <div class="slide-conteudo">
+                                <span class="slide-icone"><i class="bi bi-hospital" aria-hidden="true"></i></span>
+                                <span class="slide-tag">Sem urgência</span>
+                                <h3 class="fw-bold">UBS — Posto de Saúde</h3>
+                                <p class="mb-0">Consultas de rotina, vacinas, pré-natal, curativos, receitas e sintomas leves.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item slide-upa">
+                            <div class="slide-conteudo">
+                                <span class="slide-icone"><i class="bi bi-heart-pulse" aria-hidden="true"></i></span>
+                                <span class="slide-tag">Urgência · 24 horas</span>
+                                <h3 class="fw-bold">UPA 24h</h3>
+                                <p class="mb-0">Febre alta que não baixa, cortes, torções, crise de asma ou dor forte.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item slide-emergencia">
+                            <div class="slide-conteudo">
+                                <span class="slide-icone"><i class="bi bi-telephone-fill" aria-hidden="true"></i></span>
+                                <span class="slide-tag">Risco de vida</span>
+                                <h3 class="fw-bold">Emergência — ligue 192</h3>
+                                <p class="mb-0">Dor no peito, falta de ar intensa, desmaio, sinais de AVC ou acidente grave.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item slide-farmacia">
+                            <div class="slide-conteudo">
+                                <span class="slide-icone"><i class="bi bi-capsule" aria-hidden="true"></i></span>
+                                <span class="slide-tag">Medicamentos</span>
+                                <h3 class="fw-bold">Farmácia Popular</h3>
+                                <p class="mb-0">Medicamentos gratuitos para pressão alta, diabetes e asma. Leve receita e documento.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carrosselOndeIr" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Anterior</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carrosselOndeIr" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Próximo</span>
+                    </button>
+                </div>
+
+                <!-- Atalhos -->
+                <h2 class="fw-bold mt-5 mb-3">Acesso rápido</h2>
+                <div class="row g-3">
+                    <div class="col-6 col-lg-3">
+                        <button class="card atalho h-100 w-100 text-start p-4" data-aba="dengue">
+                            <span class="fs-2">🦟</span>
+                            <strong>Alerta Dengue</strong>
+                            <small class="text-secondary">Registre focos no mapa</small>
+                        </button>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <button class="card atalho h-100 w-100 text-start p-4" data-aba="medicamentos">
+                            <span class="fs-2">⏰</span>
+                            <strong>Medicamentos</strong>
+                            <small class="text-secondary">Lembretes de horário</small>
+                        </button>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <button class="card atalho h-100 w-100 text-start p-4" data-aba="vacinas">
+                            <span class="fs-2">💉</span>
+                            <strong>Vacinas</strong>
+                            <small class="text-secondary">Sua caderneta digital</small>
+                        </button>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <button class="card atalho h-100 w-100 text-start p-4" data-aba="exames">
+                            <span class="fs-2">📋</span>
+                            <strong>Exames</strong>
+                            <small class="text-secondary">Agende e acompanhe</small>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Alerta Dengue -->
+        <section id="dengue" class="aba d-none">
+            <div class="container py-5">
+                <h2 class="fw-bold">Alerta Dengue</h2>
+                <p class="text-secondary mb-4">Clique no mapa para marcar um possível foco do mosquito no seu bairro.</p>
+
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="card border-0 shadow-sm p-3">
+                            <div id="mapa" aria-label="Mapa de focos de dengue"></div>
+
+                            <form id="form-foco" class="d-none mt-3">
+                                <label for="foco-descricao" class="form-label">O que você encontrou?</label>
+                                <div class="input-group">
+                                    <input type="text" id="foco-descricao" class="form-control" placeholder="Ex.: pneu com água parada" required>
+                                    <button type="submit" class="btn btn-verde">Salvar foco</button>
+                                </div>
+                            </form>
+
+                            <p class="text-secondary small mt-3 mb-0">Focos registrados: <strong id="total-focos">0</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="card border-0 shadow-sm p-4 mb-4">
+                            <h3 class="h5 fw-bold mb-1">Checklist da semana</h3>
+                            <p class="text-secondary small mb-3">10 minutos por semana evitam a dengue.</p>
+
+                            <div id="checklist">
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="check-1">
+                                    <label class="form-check-label" for="check-1">Tampar caixas d'água e tonéis</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="check-2">
+                                    <label class="form-check-label" for="check-2">Colocar areia nos pratos das plantas</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="check-3">
+                                    <label class="form-check-label" for="check-3">Limpar calhas e ralos</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="check-4">
+                                    <label class="form-check-label" for="check-4">Guardar pneus em local coberto</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="check-5">
+                                    <label class="form-check-label" for="check-5">Virar garrafas de boca para baixo</label>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="check-6">
+                                    <label class="form-check-label" for="check-6">Lavar o pote de água dos animais</label>
+                                </div>
+                            </div>
+
+                            <div class="progress" role="progressbar" aria-label="Checklist da semana">
+                                <div id="barra-checklist" class="progress-bar bg-verde" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="card border-0 border-start border-danger border-4 shadow-sm p-4">
+                            <h3 class="h5 fw-bold mb-3">Sintomas e sinais de alerta</h3>
+                            <p class="mb-2"><strong>Sintomas comuns:</strong> febre alta, dor atrás dos olhos, dor no corpo e manchas vermelhas na pele.</p>
+                            <p class="mb-2"><strong>Procure atendimento na hora se tiver:</strong> dor forte na barriga, vômitos que não param, sangramento no nariz ou na gengiva, tontura ou desmaio.</p>
+                            <p class="text-secondary small mb-0">Beba bastante água e não tome medicamento por conta própria.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Medicamentos -->
+        <section id="medicamentos" class="aba d-none">
+            <div class="container py-5">
+                <h2 class="fw-bold">Medicamentos</h2>
+                <p class="text-secondary mb-4">Cadastre seus medicamentos e receba um aviso na hora certa.</p>
+
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <form id="form-medicamento" class="card border-0 shadow-sm p-4">
+                            <h3 class="h5 fw-bold mb-3">Novo lembrete</h3>
+
+                            <div class="mb-3">
+                                <label for="medicamento-nome" class="form-label">Nome do medicamento</label>
+                                <input type="text" id="medicamento-nome" class="form-control" placeholder="Ex.: Losartana" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="medicamento-dose" class="form-label">Dose</label>
+                                <input type="text" id="medicamento-dose" class="form-control" placeholder="Ex.: 1 comprimido de 50 mg" required>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="medicamento-hora" class="form-label">Horário</label>
+                                <input type="time" id="medicamento-hora" class="form-control" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-verde w-100">Adicionar lembrete</button>
+                            <button type="button" id="btn-notificacao" class="btn btn-outline-secondary w-100 mt-2">🔔 Ativar notificações</button>
+                        </form>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="card border-0 shadow-sm p-4">
+                            <h3 class="h5 fw-bold mb-3">Medicamentos de hoje</h3>
+                            <ul id="lista-medicamentos" class="list-group list-group-flush"></ul>
+                            <p id="vazio-medicamentos" class="text-secondary text-center py-4 mb-0">Nenhum medicamento cadastrado ainda.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vacinas -->
+        <section id="vacinas" class="aba d-none">
+            <div class="container py-5">
+                <h2 class="fw-bold">Vacinas</h2>
+                <p class="text-secondary mb-4">Informe sua idade e veja quais vacinas são indicadas para você.</p>
+
+                <div class="card border-0 shadow-sm p-4">
+                    <form id="form-idade" class="row g-3 align-items-end">
+                        <div class="col-6 col-md-3">
+                            <label for="idade-valor" class="form-label">Idade</label>
+                            <input type="number" id="idade-valor" class="form-control" min="0" max="120" required>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label for="idade-unidade" class="form-label">Em</label>
+                            <select id="idade-unidade" class="form-select">
+                                <option value="anos">anos</option>
+                                <option value="meses">meses</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <button type="submit" class="btn btn-verde w-100">Ver minhas vacinas</button>
+                        </div>
+                    </form>
+
+                    <div id="progresso-vacinas" class="d-none mt-4">
+                        <p class="mb-2">Você marcou <strong id="vacinas-tomadas">0</strong> de <strong id="vacinas-total">0</strong> vacinas</p>
+                        <div class="progress" role="progressbar" aria-label="Vacinas em dia">
+                            <div id="barra-vacinas" class="progress-bar bg-verde" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div id="lista-vacinas" class="row g-3 mt-2"></div>
+
+                    <p class="text-secondary small mt-4 mb-0">
+                        Calendário simplificado. Leve sua caderneta à Clínica da Família para confirmar as doses.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exames -->
+        <section id="exames" class="aba d-none">
+            <div class="container py-5">
+                <h2 class="fw-bold">Exames</h2>
+                <p class="text-secondary mb-4">Agende seus exames e acompanhe tudo em um só lugar.</p>
+
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <form id="form-exame" class="card border-0 shadow-sm p-4">
+                            <h3 class="h5 fw-bold mb-3">Novo agendamento</h3>
+
+                            <div class="mb-3">
+                                <label for="exame-tipo" class="form-label">Exame</label>
+                                <select id="exame-tipo" class="form-select" required>
+                                    <option value="">Selecione...</option>
+                                    <option>Hemograma completo</option>
+                                    <option>Glicemia</option>
+                                    <option>Colesterol</option>
+                                    <option>Exame de urina</option>
+                                    <option>Raio-X</option>
+                                    <option>Ultrassonografia</option>
+                                    <option>Mamografia</option>
+                                    <option>Preventivo (Papanicolau)</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="exame-unidade" class="form-label">Unidade</label>
+                                <select id="exame-unidade" class="form-select" required>
+                                    <option value="">Selecione...</option>
+                                    <option>Clínica da Família Centro</option>
+                                    <option>Clínica da Família Jardim das Flores</option>
+                                    <option>Policlínica Municipal</option>
+                                </select>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-6">
+                                    <label for="exame-data" class="form-label">Data</label>
+                                    <input type="date" id="exame-data" class="form-control" required>
+                                </div>
+                                <div class="col-6">
+                                    <label for="exame-hora" class="form-label">Horário</label>
+                                    <input type="time" id="exame-hora" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input type="checkbox" id="exame-pedido" class="form-check-input" required>
+                                <label for="exame-pedido" class="form-check-label">Tenho o pedido médico</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-verde w-100">Agendar exame</button>
+                        </form>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="card border-0 shadow-sm p-4">
+                            <h3 class="h5 fw-bold mb-3">Meus agendamentos</h3>
+                            <ul id="lista-exames" class="list-group list-group-flush"></ul>
+                            <p id="vazio-exames" class="text-secondary text-center py-4 mb-0">Nenhum exame agendado.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Avisos rápidos -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="aviso" class="toast text-bg-dark border-0" role="status" aria-live="polite">
+            <div id="aviso-texto" class="toast-body"></div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-light text-center py-4">
+        <p class="mb-1">Cuida+ · Hackathon Tech Girls · Saúde Pública</p>
+        <small class="text-white-50">Protótipo. Não substitui orientação médica. Emergência: 192.</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+    <script src="login.js"></script>
+</body>
+
+</html>
