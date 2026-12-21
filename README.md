@@ -100,6 +100,5 @@ Ao sair da conta, os dados também são apagados do navegador, para a próxima p
 **Thayssa Braga dos Santos**
 Estudante de Análise e Desenvolvimento de Sistemas (SENAC) e estagiária de desenvolvimento.
 
-- GitHub: https://github.com/SEU-USUARIO
-- LinkedIn: https://www.linkedin.com/in/SEU-PERFIL
+- GitHub: https://github.com/ThayssaDev
 - E-mail: thayssa.braga00@gmail.com
