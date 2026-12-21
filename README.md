@@ -101,4 +101,4 @@ Ao sair da conta, os dados também são apagados do navegador, para a próxima p
 Estudante de Análise e Desenvolvimento de Sistemas (SENAC) e estagiária de desenvolvimento.
 
 - GitHub: https://github.com/ThayssaDev
-- E-mail: thayssa.braga00@gmail.com
+- E-mail: thayssa18ro@gmail.com
